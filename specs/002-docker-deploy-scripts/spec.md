@@ -95,9 +95,8 @@ Como responsable de CI/CD, quiero un script `scripts/ci-build-and-push.sh` param
 ## Assumptions
 
 - Docker y `docker-compose` (o Docker Compose v2) están instalados en la máquina donde se ejecutan los scripts.
- - Docker y `docker-compose` (o Docker Compose v2) están instalados en la máquina donde se ejecutan los scripts.
- - Las toolchains necesarias para los scaffolds elegidos están disponibles en el entorno (por ejemplo, compiladores/build tools apropiados para frontend y backend).
- - Decisión de stack: se reutilizarán los scaffolds existentes en este repositorio (Java backend y React frontend).
+- Las toolchains necesarias para los scaffolds elegidos están disponibles en el entorno (por ejemplo, compiladores/build tools apropiados para frontend y backend).
+- Decisión de stack: se reutilizarán los scaffolds existentes en este repositorio (Java backend y React frontend).
 - Registro de contenedores es opcional; si no se proporciona, los scripts funcionan en modo local.
 - No se añaden dependencias de producción reales a los scaffolds — los proyectos son esqueletos mínimos listos para extender.
 

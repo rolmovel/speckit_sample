@@ -1,50 +1,50 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# speckit_sample Constitution
+
+<!--
+Sync Impact Report
+- Version change: unspecified -> 1.0.0
+- Modified principles: Added API-First & Contract Discipline; Hexagonal Architecture; Test-First (NON-NEGOTIABLE); Observability & SLOs; Security & Simplicity
+- Added sections: Additional Constraints & References (links to `arq_docs`)
+- Removed sections: none
+- Templates checked: ✅ .specify/templates/plan-template.md
+					✅ .specify/templates/spec-template.md
+					✅ .specify/templates/tasks-template.md
+- Follow-up TODOs: RATIFICATION_DATE must be set (TODO(RATIFICATION_DATE))
+-->
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. API-First & Contract Discipline (MUST)
+All services and public interfaces MUST be designed API-First. Contracts (OpenAPI/AsyncAPI) are the source of truth and MUST be versioned. Any breaking change to a contract MUST include a migration plan, consumer notification, and a semantically versioned release.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Hexagonal Architecture (MUST)
+All services MUST follow Hexagonal (Ports & Adapters) architecture: domain and application layers MUST be framework-agnostic. Infrastructure concerns (persistence, messaging, HTTP) MUST be implemented as adapters that depend on ports defined by the core.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Test-First (NON-NEGOTIABLE)
+Tests for domain logic and contract validations MUST be written before implementation. CI gates MUST enforce that tests fail before feature implementation proceeds (Red → Green → Refactor cycle).
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Observability & SLOs (MUST)
+Systems MUST emit structured logs, metrics and traces. Teams MUST define SLIs/SLOs for critical services and configure alerts tied to SLO error budgets.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Security & Simplicity (MUST)
+Security controls (authentication, authorization, secrets management, encryption) MUST be applied by default. Design choices MUST favor simplicity and least privilege; complexity requires explicit justification in the plan.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Additional Constraints & References
+All implementations and generated code MUST adhere to the architecture and style guidelines defined in the `arq_docs` folder:
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Backend guidelines: [arq_docs/backend-architecture.md](arq_docs/backend-architecture.md)
+- Frontend guidelines: [arq_docs/frontend-architecture.md](arq_docs/frontend-architecture.md)
+- Design tokens and styles: [arq_docs/design-styles.md](arq_docs/design-styles.md)
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+These documents are normative for implementations; agents generating or modifying code MUST consult them and ensure outputs conform to the stated conventions (architecture patterns, testing, tokens, and CI requirements).
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow & Quality Gates
+- PRs MUST include: link to feature spec, OpenAPI contract (if applicable), tests, and a short README describing how the change aligns with the Constitution.
+- CI gates (mandatory): lint, type-check, unit tests, contract tests, integration tests (as required by the feature). PRs failing any gate MUST be rejected.
+- Plans (plan.md) MUST include a "Constitution Check" section documenting any deviations and justification.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+This Constitution is the authoritative source for architecture and development constraints in this repository. Amendments require a documented proposal, automated migration steps (if needed), and approval by project maintainers.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE) | **Last Amended**: 2026-06-08
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->

@@ -1,4 +1,4 @@
 <!-- SPECKIT START -->
-For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+<!-- SPECKIT START -->
+Plan for vetclinic feature: [specs/001-vetclinic/plan.md](specs/001-vetclinic/plan.md)
 <!-- SPECKIT END -->

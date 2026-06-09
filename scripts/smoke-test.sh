@@ -8,6 +8,12 @@ TIMEOUT=${TIMEOUT:-120}
 
 command -v docker >/dev/null 2>&1 || { echo "Docker not installed" >&2; exit 2; }
 
+if command -v docker-compose >/dev/null 2>&1; then
+  COMPOSE=(docker-compose -f "$COMPOSE_FILE")
+else
+  COMPOSE=(docker compose -f "$COMPOSE_FILE")
+fi
+
 while [[ $# -gt 0 ]]; do
   case $1 in
     --no-build) BUILD_ON_START=false; shift;;
@@ -19,14 +25,14 @@ done
 
 if [ "$BUILD_ON_START" = true ]; then
   echo "Starting compose (build) ..."
-  docker-compose -f "$COMPOSE_FILE" up --build -d
+  "${COMPOSE[@]}" up --build -d
 else
   echo "Starting compose without build ..."
-  docker-compose -f "$COMPOSE_FILE" up -d
+  "${COMPOSE[@]}" up -d
 fi
 
-BACKEND_URL=${BACKEND_URL:-http://localhost:8080/actuator/health}
-FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000/}
+BACKEND_URL=${BACKEND_URL:-http://localhost:8889/actuator/health}
+FRONTEND_URL=${FRONTEND_URL:-http://localhost:8888/}
 
 start_time=$(date +%s)
 end_time=$((start_time + TIMEOUT))
@@ -43,7 +49,7 @@ echo "Waiting for backend at $BACKEND_URL"
 while ! check_url "$BACKEND_URL"; do
   if [ $(date +%s) -ge $end_time ]; then
     echo "Timeout waiting for backend ($BACKEND_URL)" >&2
-    docker-compose -f "$COMPOSE_FILE" ps
+    "${COMPOSE[@]}" ps
     exit 3
   fi
   sleep 2
@@ -54,7 +60,7 @@ echo "Waiting for frontend at $FRONTEND_URL"
 while ! check_url "$FRONTEND_URL"; do
   if [ $(date +%s) -ge $end_time ]; then
     echo "Timeout waiting for frontend ($FRONTEND_URL)" >&2
-    docker-compose -f "$COMPOSE_FILE" ps
+    "${COMPOSE[@]}" ps
     exit 4
   fi
   sleep 2

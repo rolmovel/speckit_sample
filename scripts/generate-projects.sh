@@ -22,10 +22,10 @@ EOF
 }
 
 # Backend Dockerfile (multi-stage)
-create_if_missing "$ROOT_DIR/backend/Dockerfile" "FROM maven:3.8.8-jdk-17 AS build\nWORKDIR /app\nCOPY pom.xml .\nCOPY src ./src\nRUN mvn -B -DskipTests package\n\nFROM eclipse-temurin:17-jre\nCOPY --from=build /app/target/*.jar /app/app.jar\nENTRYPOINT [\"java\",\"-jar\",\"/app/app.jar\"]\nEXPOSE 8080\nHEALTHCHECK --interval=30s --timeout=5s CMD curl -f http://localhost:8080/actuator/health || exit 1"
+create_if_missing "$ROOT_DIR/backend/Dockerfile" "FROM maven:3.9.9-eclipse-temurin-17 AS build\nWORKDIR /app\nCOPY pom.xml .\nCOPY src ./src\nRUN mvn -B -DskipTests package\n\nFROM eclipse-temurin:17-jre\nWORKDIR /app\nRUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*\nCOPY --from=build /app/target/*.jar /app/app.jar\nENTRYPOINT [\"java\",\"-jar\",\"/app/app.jar\"]\nEXPOSE 8080\nHEALTHCHECK --interval=30s --timeout=5s CMD curl -f http://localhost:8080/actuator/health || curl -f http://localhost:8080/health || exit 1"
 
 # Frontend Dockerfile (build + nginx)
-create_if_missing "$ROOT_DIR/frontend/Dockerfile" "FROM node:18 AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN npm ci --no-audit --no-fund || true\nCOPY . .\nRUN npm run build || npm run build --silent || true\n\nFROM nginx:stable-alpine\nCOPY --from=build /app/dist /usr/share/nginx/html\nEXPOSE 3000\nHEALTHCHECK --interval=30s --timeout=5s CMD wget -q --spider http://localhost:3000 || exit 1"
+create_if_missing "$ROOT_DIR/frontend/Dockerfile" "FROM node:18 AS build\nWORKDIR /app\nCOPY package*.json ./\nRUN if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi\nCOPY . .\nRUN npm run build\n\nFROM nginx:stable-alpine\nRUN sed -i 's/listen       80;/listen       8888;/' /etc/nginx/conf.d/default.conf\nCOPY --from=build /app/dist /usr/share/nginx/html\nEXPOSE 8888\nHEALTHCHECK --interval=30s --timeout=5s CMD wget -q --spider http://localhost:8888 || exit 1"
 
 echo "Building local images..."
 docker build -t speckit_sample_backend:local "$ROOT_DIR/backend" || echo "Backend build failed (check logs)"

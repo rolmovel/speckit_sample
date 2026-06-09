@@ -1,0 +1,11 @@
+target/
+build/
+.gradle/
+.git/
+Dockerfile*
+.dockerignore
+*.log*
+.env
+.env.*
+.DS_Store
+Thumbs.db
